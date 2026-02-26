@@ -1,0 +1,176 @@
+\<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Form Container */
+        form {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        fieldset {
+            border: none;
+        }
+
+        legend {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Input Fields */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1.5px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #007BFF;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+        /* Submit Button */
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        /* Error Messages */
+        .error {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: -5px;
+        }
+
+        input.error-border {
+            border-color: #e74c3c;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+        }
+
+        input.success-border {
+            border-color: #2ecc71;
+            box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<form id="registerForm">
+    <fieldset>
+        <legend>Register</legend>
+
+        <input type="text" id="name" placeholder="Name">
+        <small class="error" id="nameError"></small><br>
+
+        <input type="email" id="email" placeholder="Email">
+        <small class="error" id="emailError"></small><br>
+
+        <input type="password" id="password" placeholder="Password">
+        <small class="error" id="passwordError"></small><br>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+        <small class="error" id="confirmPasswordError"></small><br>
+
+        <input type="submit" value="Register">
+    </fieldset>
+</form>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    let isValid = true;
+
+
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let password = document.getElementById("password");
+    let confirmPassword = document.getElementById("confirmPassword");
+
+
+    clearErrors();
+
+    // Name Validation
+    if (name.value.trim() === "") {
+        showError(name, "Name is required");
+        isValid = false;
+    }
+
+
+
+
+    if (password.value.length < 6) {
+        showError(password, "Password must be at least 6 characters");
+        isValid = false;
+    }
+
+  
+    if (confirmPassword.value !== password.value) {
+        showError(confirmPassword, "Passwords do not match");
+        isValid = false;
+    }
+
+  
+    if (isValid) {
+        alert("Registration Successful!");
+        this.submit();
+    }
+});
+
+// Function to show error
+function showError(input, message) {
+    let errorField = document.getElementById(input.id + "Error");
+    errorField.textContent = message;
+    input.classList.add("error-border");
+}
+
+// Function to clear errors
+function clearErrors() {
+    let errors = document.querySelectorAll(".error");
+    errors.forEach(error => error.textContent = "");
+
+    let inputs = document.querySelectorAll("input");
+    inputs.forEach(input => input.classList.remove("error-border"));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        .card {
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            margin: auto;
+            background: white;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        li:hover {
+            color: darkred;
+            cursor: pointer;
+        }
+
+        /* Checkout Box */
+        .checkout-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 350px;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .checkout-box p {
+            margin: 6px 0;
+        }
+
+        .checkout-box button {
+            width: 100%;
+            padding: 10px;
+            background: darkred;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .checkout-box button:hover {
+            background: black;
+        }
+
+        /* Books Section */
+        .books-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .gallery {
+            display: inline-block;
+            margin: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .gallery:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .gallery button {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: none;
+            background: darkred;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .gallery button:hover {
+            background: black;
+        }
+
+        #checkoutOutput {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h3>Book Categories</h3>
+    <ul>
+        <li>Fiction</li>
+        <li>Science</li>
+        <li>History</li>
+    </ul>
+</div>
+
+<h2>Mini Checkout System</h2>
+
+<div class="checkout-box">
+    <p><strong>Cart Items:</strong></p>
+    <p id="cartItems"></p>
+
+    <p><strong>Total Items:</strong> <span id="cartCount">0</span></p>
+    <p><strong>Total Price:</strong> $<span id="totalPrice">0</span></p>
+
+    <button onclick="checkout()">Checkout</button>
+
+    <p id="checkoutOutput"></p>
+</div>
+
+<h3>Featured Books</h3>
+
+<div class="books-container">
+
+    <div class="gallery">
+        <img src="book1.jpg" alt="The Alchemist">
+        <button onclick="addToCart('The Alchemist', 500)">
+            Add ($500)
+        </button>
+    </div>
+
+    <div class="gallery">
+        <img src="book2.jpg" alt="Atomic Habits">
+        <button onclick="addToCart('Atomic Habits', 600)">
+            Add ($600)
+        </button>
+    </div>
+
+    <div class="gallery">
+        <img src="book3.jpg" alt="Rich Dad Poor Dad">
+        <button onclick="addToCart('Rich Dad Poor Dad', 700)">
+            Add ($700)
+        </button>
+    </div>
+
+    <div class="gallery">
+        <img src="book4.jpg" alt="Harry Potter">
+        <button onclick="addToCart('Harry Potter', 800)">
+            Add ($800)
+        </button>
+    </div>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(bookName, price) {
+    cart.push(bookName);
+    total += price;
+
+    document.getElementById("cartItems").innerHTML = cart.join("<br>");
+    document.getElementById("cartCount").innerHTML = cart.length;
+    document.getElementById("totalPrice").innerHTML = total;
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        document.getElementById("checkoutOutput").innerHTML = "Cart is empty!";
+        return;
+    }
+
+    let finalPrice;
+    let message;
+
+    if (total > 1000) {
+        let discount = total * 0.10;
+        finalPrice = total - discount;
+        message = "10% discount applied!";
+    } else {
+        finalPrice = total;
+        message = "No discount applied.";
+    }
+
+    document.getElementById("checkoutOutput").innerHTML =
+        message + " Final Price: $" + finalPrice;
+
+    cart = [];
+    total = 0;
+
+    document.getElementById("cartItems").innerHTML = "";
+    document.getElementById("cartCount").innerHTML = 0;
+    document.getElementById("totalPrice").innerHTML = 0;
+}
+</script>
+
+</body>
+</html>
